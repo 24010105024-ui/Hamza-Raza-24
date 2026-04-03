@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glitch Card UI</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
+
+/* Glitch Image Section */
+.glitch-container {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.glitch {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://picsum.photos/1200/400');
+  background-size: cover;
+}
+
+/* Create slices */
+.glitch:nth-child(1) { clip-path: inset(0 0 80% 0); animation: glitch1 2s infinite; }
+.glitch:nth-child(2) { clip-path: inset(20% 0 40% 0); animation: glitch2 2s infinite; }
+.glitch:nth-child(3) { clip-path: inset(60% 0 0 0); animation: glitch3 2s infinite; }
+
+@keyframes glitch1 {
+  0% { transform: translate(0); }
+  50% { transform: translate(-20px, 10px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch2 {
+  0% { transform: translate(0); }
+  50% { transform: translate(20px, -10px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch3 {
+  0% { transform: translate(0); }
+  50% { transform: translate(-10px, 20px); }
+  100% { transform: translate(0); }
+}
+
+/* Card Section */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: -50px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  color: black;
+  padding: 15px;
+  width: 120px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.progress {
+  margin-top: 10px;
+  background: #ddd;
+  height: 8px;
+  border-radius: 5px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: green;
+  border-radius: 5px;
+  width: 70%;
+}
+
+/* Customer Name */
+.name {
+  text-align: center;
+  font-size: 28px;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Glitch Image -->
+<div class="glitch-container">
+  <div class="glitch"></div>
+  <div class="glitch"></div>
+  <div class="glitch"></div>
+</div>
+
+<!-- Customer Name -->
+<div class="name" id="customerName">Ali</div>
+
+<!-- Cards -->
+<div class="cards">
+  <div class="card" onclick="changeName('Ali')">
+    <h4>Ali</h4>
+    <p>Pakistan</p>
+    <p>$2000</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Ahmed')">
+    <h4>Ahmed</h4>
+    <p>UAE</p>
+    <p>$1800</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Umer')">
+    <h4>Umer</h4>
+    <p>UK</p>
+    <p>$2200</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Abdullah')">
+    <h4>Abdullah</h4>
+    <p>USA</p>
+    <p>$2500</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Faiq')">
+    <h4>Faiq</h4>
+    <p>Canada</p>
+    <p>$2100</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Hamza')">
+    <h4>Hamza</h4>
+    <p>Turkey</p>
+    <p>$1700</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Zain')">
+    <h4>Zain</h4>
+    <p>Germany</p>
+    <p>$2300</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+
+  <div class="card" onclick="changeName('Saad')">
+    <h4>Saad</h4>
+    <p>Japan</p>
+    <p>$2600</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+</div>
+
+<script>
+function changeName(name) {
+  document.getElementById("customerName").innerText = name;
+}
+</script>
+
+</body>
+</html>
